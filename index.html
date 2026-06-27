@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ad Günün Mübarək, Ülviyə Xala!</title>
+    <!-- Fredoka Şrifti -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            perspective: 1000px;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 40px 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            max-width: 600px;
+            width: 90%;
+            border: 4px solid #000000;
+            transform: style preserve-3d;
+            animation: fadeIn 1.5s ease-out;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: #ff4757;
+            margin-bottom: 10px;
+            /* Black UIStroke Effekti */
+            -webkit-text-stroke: 2px #000000;
+            text-shadow: 4px 4px 0px #000000;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: #ffd32a;
+            margin-bottom: 25px;
+            /* Black UIStroke Effekti */
+            -webkit-text-stroke: 1.5px #000000;
+            text-shadow: 3px 3px 0px #000000;
+        }
+
+        .message {
+            font-size: 1.3rem;
+            color: #333;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 20px;
+            border: 3px solid #000000;
+            box-shadow: 4px 4px 0px #000000;
+        }
+
+        .btn {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #fff;
+            background: #2ed573;
+            padding: 15px 35px;
+            border: 3px solid #000000;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0px 5px 0px #000000;
+            transition: all 0.2s ease;
+            outline: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0px 8px 0px #000000;
+            background: #26af5f;
+        }
+
+        .btn:active {
+            transform: translateY(3px);
+            box-shadow: 0px 2px 0px #000000;
+        }
+
+        /* Ürək Yağışı Animasiyası */
+        .heart {
+            position: absolute;
+            color: #ff4757;
+            font-size: 24px;
+            animation: float Up 4s linear infinite;
+            opacity: 0;
+            bottom: -10%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(50px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Ülviyə Xala!</h1>
+        <h2>49 Yaşın Mübarək! 🎉</h2>
+        
+        <div class="message">
+            <p>❤️ Canım xalam, ad günün mübarək! ❤️</p>
+            <p>Həyatımızın ən gözəl, ən şirin və ən xeyirxah insanı! Bu gün sən sadəcə yeni bir yaşa qədəm qoymursan, həm də ətrafına saçdığın o gözəl enerjinin 49-cu ilini qeyd edirsən. Yaxşı ki varsan, yaxşı ki bizim xalamızsan! Sənə can sağlığı, sonsuz xoşbəxtlik və hər günündə təbəssüm arzulayıram! 🎂✨</p>
+        </div>
+
+        <button class="btn" onclick="createHeartShower()">Məni Sevindir! ✨</button>
+    </div>
+
+    <script>
+        // Səhifə açılanda avtomatik ürəklər uçsun
+        window.onload = function() {
+            for(let i = 0; i < 20; i++) {
+                setTimeout(createHeart, i * 150);
+            }
+        };
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 4000);
+        }
+
+        // Düyməyə basanda güclü ürək yağışı
+        function createHeartShower() {
+            for(let i = 0; i < 40; i++) {
+                setTimeout(createHeart, i * 50);
+            }
+        }
+    </script>
+</body>
+</html>
+
